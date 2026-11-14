@@ -60,13 +60,13 @@ type FromField = {
  * 账户通用信息面板。
  * Account general information panel.
  */
-export default function GeneralPanel() {
+export default function GeneralPanel(): React.ReactElement {
   const { t } = useLocale();
   const { avatar, username, email } = useUserInfo();
   const form = useForm<FromField>({
     defaultValues: {
       name: username,
-      email,
+      email: email ?? '',
       phone: faker.phone.number(),
       address: faker.location.county(),
       city: faker.location.city(),
@@ -83,7 +83,7 @@ export default function GeneralPanel() {
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       <div className="col-span-1">
         <Card className="flex-col items-center px-6 pt-20 pb-10">
-          <AvatarUpload defaultAvatar={avatar} />
+          <AvatarUpload defaultAvatar={avatar ?? undefined} />
           <div className="flex w-40 items-center gap-2 py-6">
             <Text variant="body1">{t('pages.management.user.account.general.publicProfile')}</Text>
             <Switch />

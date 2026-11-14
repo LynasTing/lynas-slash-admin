@@ -23,7 +23,7 @@ type UserProfileTab = {
  * 用户资料页面。
  * User profile page.
  */
-export default function UserProfile() {
+export default function UserProfile(): React.ReactElement {
   // 当前用户头像和用户名 / Current user avatar and username
   const { avatar, username } = useUserInfo();
   // 国际化函数 / Translation function
@@ -65,7 +65,7 @@ export default function UserProfile() {
           backgroundImage: `url("${Banner1IMG}")`
         }}>
         <Avatar className="h-24 w-24">
-          <AvatarImage src={avatar} className="rounded-full" />
+          <AvatarImage src={avatar ?? undefined} className="rounded-full" />
         </Avatar>
         <div className="flex items-center space-x-2">
           <Title as="h5">{username}</Title>
@@ -75,6 +75,7 @@ export default function UserProfile() {
       </div>
       <Tabs defaultValue={tabs[0].value}>
         <TabsList className="mx-auto mb-4">
+          {/* 标签和面板共用标识，保持选中项一致 / Share tab identifiers with their panels to keep selection in sync */}
           {tabs.map(item => (
             <TabsTrigger key={item.value} value={item.value} className="flex space-x-2">
               {item.icon}
@@ -82,6 +83,7 @@ export default function UserProfile() {
             </TabsTrigger>
           ))}
         </TabsList>
+        {/* 按标签配置关联对应内容 / Associate each panel with its configured tab */}
         {tabs.map(item => (
           <TabsContent key={item.value} value={item.value}>
             {item.content}
