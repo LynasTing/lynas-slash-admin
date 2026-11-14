@@ -5,10 +5,10 @@ import type { NavListProps } from '../types';
 import { NavVerticalItem } from './nav-item';
 import { NavMotionCollapsibleContent } from './nav-motion-collapsible-content';
 
-export function NavVerticalList({ data, depth = 1 }: NavListProps) {
+export function NavVerticalList({ data, depth = 1 }: NavListProps): React.ReactElement | null {
   const location = useLocation();
   // 当前菜单是否激活 / Check if the current route matches this nav item
-  const isActive = location.pathname.includes(data.path);
+  const isActive = Boolean(data.path && location.pathname.includes(data.path));
   // 当前菜单是否展开 / Whether the current navigation item is open
   const [open, setOpen] = useState(isActive);
   // 是否有子菜单 / Whether the current navigation item has children
@@ -18,6 +18,7 @@ export function NavVerticalList({ data, depth = 1 }: NavListProps) {
    * 垂直导航项菜单点击事件
    */
   const handleVerticalItemClick = () => {
+    // 仅分组项可以展开 / Only groups can expand
     if (hasChild) setOpen(!open);
   };
 
@@ -50,6 +51,7 @@ export function NavVerticalList({ data, depth = 1 }: NavListProps) {
       {hasChild && (
         <NavMotionCollapsibleContent open={open}>
           <div className="mt-1 ml-4 flex flex-col gap-1">
+            {/* 按菜单层级递归展示子项 / Render nested items at the next menu depth */}
             {data.children?.map(i => (
               <NavVerticalList key={i.title} data={i} depth={depth + 1} />
             ))}

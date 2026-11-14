@@ -109,6 +109,14 @@ export const NavItemRenderer: React.FC<NavItemRendererProps> = ({ item, classNam
   }
 
   /**
+   * 缺少内部路径的叶子节点仅展示内容，避免生成无效链接
+   * Render a leaf without an internal path as plain content to avoid an invalid link
+   */
+  if (!path) {
+    return <div className={className}>{children}</div>;
+  }
+
+  /**
    * 普通内部路由导航（默认情况）
    * Internal route navigation (default)
    *

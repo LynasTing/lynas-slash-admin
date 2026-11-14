@@ -4,11 +4,12 @@ import { NavMiniRootItem } from './nav-root-item';
 import { NavMiniSubItem } from './nav-sub-item';
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/ui/hover-card';
 
-export function NavList({ data, depth = 0 }: NavListProps) {
+export function NavList({ data, depth = 0 }: NavListProps): React.ReactElement | null {
   const hasChild = data.children && data.children?.length > 0;
   const location = useLocation();
-  const isActive = location.pathname.includes(data.path);
+  const isActive = Boolean(data.path && location.pathname.includes(data.path));
 
+  // 隐藏的菜单不生成交互入口 / Omit interactive controls for hidden items
   if (data.hidden) return null;
 
   const renderRootNavItem = () => (
@@ -51,6 +52,7 @@ export function NavList({ data, depth = 0 }: NavListProps) {
     <HoverCard openDelay={100}>
       <HoverCardTrigger>{renderNavItem()}</HoverCardTrigger>
       <HoverCardContent side="right" sideOffset={10} className="p-1">
+        {/* 按菜单层级递归展示子项 / Render nested items at the next menu depth */}
         {data.children?.map(i => (
           <NavList key={i.title} data={i} depth={depth + 1} />
         ))}

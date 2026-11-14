@@ -7,7 +7,7 @@ import { HoverCard, HoverCardTrigger, HoverCardContent } from '@/ui/hover-card';
  * 导航列表组件（递归）
  * Navigation list component (recursive)
  */
-export function NavHorizontalList({ data, depth = 0 }: NavListProps) {
+export function NavHorizontalList({ data, depth = 0 }: NavListProps): React.ReactElement | null {
   /**
    * 是否有子菜单
    * Whether the current navigation item has children
@@ -26,8 +26,9 @@ export function NavHorizontalList({ data, depth = 0 }: NavListProps) {
    *
    * @warning 注意：这里用 includes，适合父级路由高亮 / Note: using `includes` is suitable for parent route highlighting
    */
-  const isActive = location.pathname.includes(data.path);
+  const isActive = Boolean(data.path && location.pathname.includes(data.path));
 
+  // 隐藏的菜单不生成交互入口 / Omit interactive controls for hidden items
   if (data.hidden) return null;
 
   /**
@@ -65,11 +66,7 @@ export function NavHorizontalList({ data, depth = 0 }: NavListProps) {
         <HoverCardTrigger>{renderNavItem()}</HoverCardTrigger>
 
         {/* HoverCard 内容区域 / HoverCard content area */}
-        <HoverCardContent
-          side={depth === 1 ? 'bottom' : 'right'} // 一级向下，其余向右 / Bottom for root, right for nested
-          sideOffset={10} // 偏移距离 / Offset distance
-          className="p-1" // 内边距 / Padding
-        >
+        <HoverCardContent side={depth === 1 ? 'bottom' : 'right'} sideOffset={10} className="p-1">
           {/* 递归渲染子菜单 / Recursively render child navigation items */}
           {data.children?.map(i => (
             <NavHorizontalList key={i.title} data={i} depth={depth + 1} />
