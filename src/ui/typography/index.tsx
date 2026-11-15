@@ -32,12 +32,12 @@ const Title = forwardRef<HTMLHeadingElement, TitleProps>(({ className, color, al
   return <Component className={cn(titleVariants({ as: Component, color, align, className }))} ref={ref} {...props} />;
 });
 
-type textVariants = VariantProps<typeof textVariants>;
+type TextVariants = VariantProps<typeof textVariants>;
 
 export interface TextProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'color'> {
-  variant?: textVariants['variant'];
-  color?: textVariants['color'];
-  align?: textVariants['align'];
+  variant?: TextVariants['variant'];
+  color?: TextVariants['color'];
+  align?: TextVariants['align'];
 }
 
 const Text = forwardRef<HTMLSpanElement, TextProps>(({ className, variant, color, align, ...props }, ref) => {

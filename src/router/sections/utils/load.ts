@@ -7,10 +7,10 @@ type LazyImport = () => Promise<{
 /** 明确 glob 的类型 / confirm the type of glob */
 export const Pages = import.meta.glob('/src/pages/**/*.tsx') as Record<string, LazyImport>;
 
-type lazyComponent = React.LazyExoticComponent<React.ComponentType<unknown>>;
+type LazyComponent = React.LazyExoticComponent<React.ComponentType<unknown>>;
 
 /** 缓存 / cache */
-export const lazyComponentCache = new Map<string, lazyComponent>();
+export const lazyComponentCache = new Map<string, LazyComponent>();
 
 /**
  * 根据路径加载组件
