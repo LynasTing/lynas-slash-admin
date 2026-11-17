@@ -9,6 +9,27 @@ import { SYS_MENU_CATEGORY_MAP } from '#/system/menu';
 const Page403 = lazy(() => import('@/pages/system/error/page-403'));
 const Page404 = lazy(() => import('@/pages/system/error/page-404'));
 const Page500 = lazy(() => import('@/pages/system/error/page-500'));
+const FilePostMessagePage = lazy(() => import('@/pages/public/file-post-message'));
+const IframeFilePicker = lazy(() => import('@/pages/public/file-post-message/iframe-file-picker'));
+
+export const filePostMessageRoutes: AppRouteObject[] = [
+  {
+    path: '/file-post-message',
+    element: (
+      <Suspense fallback={<LineLoading />}>
+        <FilePostMessagePage />
+      </Suspense>
+    )
+  },
+  {
+    path: '/file-post-message/child',
+    element: (
+      <Suspense fallback={<LineLoading />}>
+        <IframeFilePicker />
+      </Suspense>
+    )
+  }
+];
 
 export const errorRoutes: AppRouteObject[] = [
   {
