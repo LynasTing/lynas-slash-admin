@@ -8,17 +8,6 @@ import LogoIMG from '@/assets/icons/ic-logo-badge.svg';
 import { GLOBAL_CONFIG } from './config/global';
 import AuthBootstrap from './components/auth/bootstrap';
 
-if (import.meta.env.DEV) {
-  import('react-scan').then(({ scan }) => {
-    scan({
-      enabled: false,
-      showToolbar: true,
-      log: false,
-      animationSpeed: 'fast'
-    });
-  });
-}
-
 interface IProps {
   children?: ReactNode;
 }
